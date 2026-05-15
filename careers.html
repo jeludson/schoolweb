@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ darkMode: false, submitted: false }" :class="{ 'dark': darkMode }">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers | Christ The King School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="global.css">
+    <script src="global.js" defer></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: { school: { red: '#EF4444', gold: '#FBBF24', black: '#1A1A1A' } } } }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-zinc-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <nav x-data="{ mobileMenu: false, scrolled: false }" 
+         @scroll.window="scrolled = (window.pageYOffset > 20)"
+         :class="{ 'glass sticky top-0 z-50 shadow-lg py-3': scrolled, 'bg-white dark:bg-zinc-900 py-5': !scrolled }"
+         class="transition-all duration-300">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-school-red rounded-lg flex items-center justify-center text-school-gold">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <h1 class="text-xl font-bold text-school-red dark:text-white">CHRIST THE KING</h1>
+            </a>
+            <div class="hidden lg:flex items-center gap-8 font-medium text-sm">
+                <a href="index.html" class="hover:text-school-red transition-colors">Home</a>
+                <a href="about.html" class="hover:text-school-red transition-colors">About</a>
+                <a href="academics.html" class="hover:text-school-red transition-colors">Academics</a>
+                <a href="admission.html" class="hover:text-school-red transition-colors">Admissions</a>
+                <a href="careers.html" class="text-school-red border-b-2 border-school-red">Careers</a>
+                <a href="disclosure.html" class="hover:text-school-red transition-colors">Disclosure</a>
+                <a href="contact.html" class="hover:text-school-red transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-school-black py-24 text-center text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+        <h1 class="text-5xl font-bold mb-4 relative z-10">Join Our Team</h1>
+        <p class="text-gray-400 max-w-2xl mx-auto relative z-10">We are always looking for passionate educators and staff to shape the future leaders of tomorrow.</p>
+    </header>
+
+    <main class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Openings -->
+                <div class="space-y-8">
+                    <h2 class="text-3xl font-bold mb-8">Current Openings</h2>
+                    <div class="space-y-4">
+                        <template x-for="job in [
+                            {title: 'CRAFT & DRAWING TEACHER', type: 'Full Time', dept: 'Arts'},
+                            {title: 'MATHS TEACHER', type: 'Full Time', dept: 'Secondary'},
+                            {title: 'CHEMISTRY TEACHER', type: 'Full Time', dept: 'Higher Secondary'},
+                            {title: 'ENGLISH TEACHER', type: 'Full Time', dept: 'Secondary'}
+                        ]" :key="job.title">
+                            <div class="bg-white dark:bg-zinc-900 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-zinc-800 hover:border-school-gold transition-all group">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <span class="text-[10px] font-bold uppercase tracking-widest text-school-red bg-school-red/10 px-2 py-1 rounded" x-text="job.dept"></span>
+                                        <h3 class="text-xl font-bold mt-2 group-hover:text-school-red transition-colors" x-text="job.title"></h3>
+                                        <p class="text-sm text-gray-500 mt-1 flex items-center gap-2">
+                                            <i data-lucide="clock" class="w-4 h-4"></i> <span x-text="job.type"></span>
+                                        </p>
+                                    </div>
+                                    <button class="p-3 bg-gray-100 dark:bg-zinc-800 rounded-xl group-hover:bg-school-red group-hover:text-white transition-all">
+                                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Application Form -->
+                <div class="bg-white dark:bg-zinc-900 p-8 md:p-12 rounded-[2.5rem] shadow-xl border border-gray-100 dark:border-zinc-800">
+                    <div x-show="!submitted" class="space-y-8">
+                        <div>
+                            <h2 class="text-3xl font-bold">Apply Now</h2>
+                            <p class="text-gray-500 mt-2">Submit your details and we'll get back to you.</p>
+                        </div>
+                        <form @submit.prevent="submitted = true" class="space-y-6">
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold">Full Name</label>
+                                <input type="text" name="name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 focus:ring-2 focus:ring-school-red transition-all">
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="text-sm font-semibold">Mobile Number</label>
+                                    <input type="tel" name="mobile" required class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 focus:ring-2 focus:ring-school-red transition-all">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-sm font-semibold">Email Address</label>
+                                    <input type="email" name="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 focus:ring-2 focus:ring-school-red transition-all">
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold">Subject / Position</label>
+                                <input type="text" name="subject" required class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 focus:ring-2 focus:ring-school-red transition-all" placeholder="e.g. Maths Teacher">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold">Description / Experience</label>
+                                <textarea name="description" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 focus:ring-2 focus:ring-school-red transition-all h-32" placeholder="Briefly describe your background..."></textarea>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold">Attach Your File (Resume/CV)</label>
+                                <div class="relative group">
+                                    <input type="file" name="resume" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                                    <div class="w-full px-4 py-8 rounded-xl border-2 border-dashed border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 flex flex-col items-center justify-center gap-2 group-hover:border-school-red transition-all">
+                                        <i data-lucide="upload-cloud" class="w-8 h-8 text-gray-400 group-hover:text-school-red"></i>
+                                        <p class="text-sm text-gray-500">Click or drag to upload CV</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full btn-premium text-white py-4 rounded-xl font-bold text-lg shadow-lg">Submit Application</button>
+                        </form>
+                    </div>
+
+                    <!-- Success Message -->
+                    <div x-show="submitted" x-cloak class="text-center py-20 space-y-6">
+                        <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto">
+                            <i data-lucide="check" class="w-10 h-10"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold">Application Received!</h2>
+                        <p class="text-gray-500">Thank you for applying to Christ The King School. Our HR team will review your application and contact you soon.</p>
+                        <button @click="submitted = false" class="text-school-red font-bold hover:underline">Apply for another position</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-zinc-950 text-white py-12 text-center border-t border-white/5">
+        <p class="text-gray-500">© 2026 Christ The King School. All rights reserved.</p>
+    </footer>
+</body>
+</html>

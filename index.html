@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ darkMode: false }" :class="{ 'dark': darkMode }">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christ The King School | Shaping Future Leaders</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="global.css">
+    <script src="global.js" defer></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        school: {
+                            red: '#EF4444',
+                            gold: '#FBBF24',
+                            grey: '#4B5563',
+                            black: '#1A1A1A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-zinc-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Top Bar -->
+    <div class="bg-school-black text-white py-2 px-4 text-sm hidden md:block">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex gap-6">
+                <span class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-school-gold"></i> 04651-236330</span>
+                <span class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-school-gold"></i> christthekingcbse2008@gmail.com</span>
+            </div>
+            <div class="flex gap-4 items-center">
+                <a href="#" class="hover:text-school-gold transition-colors">Student Portal</a>
+                <span class="text-gray-600">|</span>
+                <a href="#" class="hover:text-school-gold transition-colors">Staff Portal</a>
+                <button @click="darkMode = !darkMode" class="p-1 rounded-full hover:bg-gray-800 transition-colors">
+                    <i x-show="!darkMode" data-lucide="moon" class="w-4 h-4"></i>
+                    <i x-show="darkMode" data-lucide="sun" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav x-data="{ mobileMenu: false, scrolled: false }" 
+         @scroll.window="scrolled = (window.pageYOffset > 20)"
+         :class="{ 'glass sticky top-0 z-50 shadow-lg py-3': scrolled, 'bg-white dark:bg-zinc-900 py-5': !scrolled }"
+         class="transition-all duration-300">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-school-red rounded-lg flex items-center justify-center text-school-gold shadow-lg">
+                    <i data-lucide="graduation-cap" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-tight text-school-red dark:text-white leading-none">CHRIST THE KING</h1>
+                    <p class="text-[10px] md:text-xs uppercase tracking-[0.2em] text-school-gold font-semibold">School | Jack Campus</p>
+                </div>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center gap-8 font-medium text-sm">
+                <a href="index.html" class="text-school-red border-b-2 border-school-red">Home</a>
+                <a href="about.html" class="hover:text-school-red transition-colors">About</a>
+                <a href="academics.html" class="hover:text-school-red transition-colors">Academics</a>
+                <a href="admission.html" class="hover:text-school-red transition-colors">Admissions</a>
+                <a href="facilities.html" class="hover:text-school-red transition-colors">Facilities</a>
+                <a href="gallery.html" class="hover:text-school-red transition-colors">Gallery</a>
+                <a href="careers.html" class="hover:text-school-red transition-colors">Careers</a>
+                <a href="disclosure.html" class="hover:text-school-red transition-colors">Disclosure</a>
+                <a href="contact.html" class="hover:text-school-red transition-colors">Contact</a>
+                <a href="admission.html" class="btn-premium text-white px-6 py-2.5 rounded-full shadow-md hover:shadow-xl">Apply Now</a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button @click="mobileMenu = !mobileMenu" class="lg:hidden p-2">
+                <i x-show="!mobileMenu" data-lucide="menu" class="w-6 h-6"></i>
+                <i x-show="mobileMenu" data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenu" x-transition x-cloak class="lg:hidden absolute top-full left-0 w-full bg-white dark:bg-zinc-900 shadow-2xl border-t border-gray-100 dark:border-zinc-800">
+            <div class="flex flex-col p-6 gap-4 font-medium">
+                <a href="index.html" class="text-school-red">Home</a>
+                <a href="about.html">About</a>
+                <a href="academics.html">Academics</a>
+                <a href="admission.html">Admissions</a>
+                <a href="facilities.html">Facilities</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="careers.html">Careers</a>
+                <a href="disclosure.html">Disclosure</a>
+                <a href="contact.html">Contact</a>
+                <hr class="dark:border-zinc-800">
+                <div class="flex gap-4 pt-2">
+                    <a href="#" class="flex-1 text-center btn-premium text-white py-3 rounded-xl">Apply Now</a>
+                    <button @click="darkMode = !darkMode" class="p-3 bg-gray-100 dark:bg-zinc-800 rounded-xl">
+                        <i x-show="!darkMode" data-lucide="moon" class="w-5 h-5"></i>
+                        <i x-show="darkMode" data-lucide="sun" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-[85vh] flex items-center overflow-hidden">
+            <!-- Background Decoration -->
+            <div class="absolute inset-0 z-0">
+                <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-school-red/5 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 w-1/2 h-full bg-gradient-to-r from-school-gold/5 to-transparent"></div>
+            </div>
+
+            <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+                <div class="space-y-8">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-school-red/10 text-school-red border border-school-red/20 font-semibold text-sm animate-bounce">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-school-red opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-school-red"></span>
+                        </span>
+                        Admissions Open for 2026-27
+                    </div>
+                    <h2 class="text-5xl md:text-7xl font-extrabold leading-[1.1]">
+                        Shaping <span class="text-school-red">Future</span> <br>
+                        <span class="gradient-text">Leaders</span> Today.
+                    </h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-400 max-w-lg leading-relaxed">
+                        Christ the King School provides a holistic environment where academic excellence meets character building. Join our community of innovators and thinkers.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#" class="btn-premium text-white px-8 py-4 rounded-full text-lg font-semibold flex items-center gap-2 group">
+                            Explore Programs <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#" class="px-8 py-4 rounded-full border-2 border-gray-200 dark:border-zinc-800 hover:border-school-gold hover:text-school-gold transition-all text-lg font-semibold flex items-center gap-2">
+                            Virtual Tour <i data-lucide="play" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-8 pt-8 border-t border-gray-100 dark:border-zinc-800">
+                        <div>
+                            <p class="text-3xl font-bold text-school-red">15+</p>
+                            <p class="text-xs uppercase tracking-wider text-gray-500 font-medium">Years of Excellence</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-school-red">500+</p>
+                            <p class="text-xs uppercase tracking-wider text-gray-500 font-medium">Happy Students</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-school-red">100%</p>
+                            <p class="text-xs uppercase tracking-wider text-gray-500 font-medium">Success Rate</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative hidden lg:block">
+                    <!-- Premium Card Image -->
+                    <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=1000" alt="School Campus" class="w-full h-[600px] object-cover">
+                    </div>
+                    <!-- Floating elements -->
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-school-gold/20 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-school-red/10 rounded-full blur-3xl"></div>
+                    <div class="absolute top-1/2 -right-4 glass p-6 rounded-2xl shadow-xl animate-pulse">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                                <i data-lucide="check-circle" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold">CBSE Affiliated</p>
+                                <p class="text-xs text-gray-500">No: 1931192</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Circulars / News Ticker -->
+        <div class="bg-school-red text-white py-3 overflow-hidden relative">
+            <div class="container mx-auto px-4 flex items-center gap-6">
+                <span class="bg-white text-school-red px-3 py-1 rounded text-xs font-bold uppercase whitespace-nowrap z-10">Latest Updates</span>
+                <div class="flex gap-12 animate-marquee whitespace-nowrap">
+                    <span class="hover:underline cursor-pointer">The school is scheduled to reopen on June 01, 2026.</span>
+                    <span class="hover:underline cursor-pointer">CBSE 2nd Board Examination starts from 15 May 2026.</span>
+                    <span class="hover:underline cursor-pointer">School Annual Day Celebration on Friday, April 24, 2026.</span>
+                    <span class="hover:underline cursor-pointer">Teachers Wanted: Maths, Chemistry, English, Drawing & Craft.</span>
+                </div>
+            </div>
+        </div>
+        <style>
+            @keyframes marquee {
+                0% { transform: translateX(100%); }
+                100% { transform: translateX(-100%); }
+            }
+            .animate-marquee {
+                animation: marquee 30s linear infinite;
+            }
+        </style>
+
+        <!-- Welcome Section -->
+        <section class="py-24 bg-white dark:bg-zinc-950">
+            <div class="container mx-auto px-4">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4 pt-12">
+                            <img src="https://images.unsplash.com/photo-1544717297-fa95b33979d7?auto=format&fit=crop&q=80&w=500" class="rounded-2xl shadow-lg" alt="Student">
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=500" class="rounded-2xl shadow-lg" alt="Classroom">
+                        </div>
+                        <div class="space-y-4">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=500" class="rounded-2xl shadow-lg" alt="Library">
+                            <div class="bg-school-gold p-8 rounded-2xl text-white">
+                                <i data-lucide="quote" class="w-10 h-10 mb-4 opacity-50"></i>
+                                <p class="text-lg font-medium italic">"Academic excellence through quality education and personality formation."</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <p class="text-school-gold font-bold uppercase tracking-widest text-sm">Welcome to Our School</p>
+                        <h2 class="text-4xl md:text-5xl font-bold">CHRIST THE KING <span class="text-school-red">SCHOOL</span></h2>
+                        <p class="text-gray-600 dark:text-gray-400 text-lg leading-relaxed">
+                            Christ the King institution is not simply an overnight creation of Rev. Dr. B. Russel Raj. His far-reaching insight, intuition, planning for the timely execution and struggle for the continued existence of this institution are the behind the screen hard work of the founder and Correspondent.
+                        </p>
+                        <div class="grid sm:grid-cols-2 gap-6 pt-6">
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 bg-gray-100 dark:bg-zinc-800 rounded-xl flex items-center justify-center text-school-red flex-shrink-0">
+                                    <i data-lucide="book-open" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Quality Education</h4>
+                                    <p class="text-sm text-gray-500">Holistic and personalized learning approach.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 bg-gray-100 dark:bg-zinc-800 rounded-xl flex items-center justify-center text-school-red flex-shrink-0">
+                                    <i data-lucide="users" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Individual Attention</h4>
+                                    <p class="text-sm text-gray-500">Small class sizes for better focus.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-8">
+                            <a href="#" class="inline-flex items-center gap-2 text-school-red font-bold group">
+                                Learn More About Our History <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-2 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Facilities / Specialities Grid -->
+        <section class="py-24 bg-gray-50 dark:bg-zinc-900/50">
+            <div class="container mx-auto px-4">
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <h2 class="text-4xl md:text-5xl font-bold">World-Class <span class="text-school-red">Facilities</span></h2>
+                    <p class="text-gray-600 dark:text-gray-400">We provide the best environment for our students to grow, learn, and excel in every field.</p>
+                </div>
+                <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-8">
+                    <!-- Facility Card -->
+                    <template x-for="facility in [
+                        {icon: 'flask-conical', title: 'Science Lab', desc: 'State-of-the-art equipment for practical learning.'},
+                        {icon: 'library', title: 'Modern Library', desc: 'A vast collection of books and digital resources.'},
+                        {icon: 'monitor', title: 'Computer Lab', desc: 'High-speed internet and latest computing technology.'},
+                        {icon: 'music', title: 'Arts & Music', desc: 'Developing creative talents through expert guidance.'},
+                        {icon: 'heart-pulse', title: 'Medical Support', desc: 'On-campus medical facility for student safety.'},
+                        {icon: 'bus', title: 'Safe Transport', desc: 'GPS tracked bus routes across the district.'},
+                        {icon: 'trophy', title: 'Sports Arena', desc: 'Indoor and outdoor sports facilities for all.'},
+                        {icon: 'shield-check', title: 'Smart Classes', desc: 'Interactive learning with modern AI tools.'}
+                    ]" :key="facility.title">
+                        <div class="bg-white dark:bg-zinc-800 p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 group border border-transparent hover:border-school-gold/30">
+                            <div class="w-16 h-16 bg-school-red/5 text-school-red rounded-2xl flex items-center justify-center mb-6 group-hover:bg-school-red group-hover:text-white transition-colors duration-300">
+                                <i :data-lucide="facility.icon" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3" x-text="facility.title"></h3>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed" x-text="facility.desc"></p>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admission CTA -->
+        <section class="py-24 relative overflow-hidden">
+            <div class="absolute inset-0 bg-school-black">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb28f74b671?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover opacity-20" alt="CTA Background">
+            </div>
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="max-w-4xl mx-auto text-center space-y-8">
+                    <h2 class="text-4xl md:text-6xl font-bold text-white leading-tight">Begin Your Journey Toward <span class="text-school-gold">Excellence</span></h2>
+                    <p class="text-xl text-gray-300">Admissions for the academic year 2026-2027 are now open. Secure your child's future today.</p>
+                    <div class="flex flex-wrap justify-center gap-6 pt-4">
+                        <a href="#" class="btn-premium text-white px-10 py-5 rounded-full text-lg font-bold shadow-2xl">Apply Online Now</a>
+                        <a href="#" class="bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/20 px-10 py-5 rounded-full text-lg font-bold transition-all">Download Prospectus</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- AI Chatbot UI -->
+    <div x-data="{ open: false }" class="fixed bottom-8 right-8 z-[100]">
+        <button @click="open = !open" class="w-16 h-16 bg-school-red text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-all group">
+            <i x-show="!open" data-lucide="message-square" class="w-8 h-8"></i>
+            <i x-show="open" data-lucide="x" class="w-8 h-8"></i>
+            <span class="absolute -top-2 -right-2 w-6 h-6 bg-school-gold text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-bounce">AI</span>
+        </button>
+
+        <div x-show="open" x-transition x-cloak class="absolute bottom-20 right-0 w-96 bg-white dark:bg-zinc-900 rounded-[2rem] shadow-2xl border border-gray-100 dark:border-zinc-800 overflow-hidden">
+            <div class="bg-school-red p-6 text-white flex items-center gap-4">
+                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                    <i data-lucide="bot" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold">School Assistant</h4>
+                    <p class="text-xs text-red-100">Always online to help you</p>
+                </div>
+            </div>
+            <div class="h-80 p-6 overflow-y-auto space-y-4 bg-gray-50 dark:bg-zinc-950">
+                <div class="flex gap-3">
+                    <div class="w-8 h-8 bg-school-red/10 text-school-red rounded-full flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="bot" class="w-4 h-4"></i>
+                    </div>
+                    <div class="bg-white dark:bg-zinc-900 p-4 rounded-2xl rounded-tl-none shadow-sm text-sm">
+                        Hello! Welcome to Christ The King School. How can I assist you today?
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 bg-white dark:bg-zinc-900 border-t border-gray-100 dark:border-zinc-800">
+                <div class="flex gap-2">
+                    <input type="text" placeholder="Type your question..." class="flex-1 bg-gray-100 dark:bg-zinc-950 border-none rounded-xl px-4 py-3 text-sm focus:ring-1 focus:ring-school-red outline-none">
+                    <button class="p-3 bg-school-red text-white rounded-xl"><i data-lucide="send" class="w-5 h-5"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Events Widget (Circular) -->
+    <div x-data="{ open: false }" class="fixed left-8 bottom-8 z-[100]">
+        <button @click="open = !open" class="w-16 h-16 bg-school-gold text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-all group">
+            <i x-show="!open" data-lucide="calendar" class="w-8 h-8"></i>
+            <i x-show="open" data-lucide="x" class="w-8 h-8"></i>
+            <span class="absolute -top-2 -left-2 w-6 h-6 bg-school-red text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-pulse">!</span>
+        </button>
+
+        <div x-show="open" x-transition x-cloak class="absolute bottom-20 left-0 w-80 bg-white dark:bg-zinc-900 rounded-[2rem] shadow-2xl border border-gray-100 dark:border-zinc-800 overflow-hidden">
+            <div class="bg-school-gold p-6 text-white flex items-center gap-4">
+                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                    <i data-lucide="bell" class="w-6 h-6"></i>
+                </div>
+                <h4 class="font-bold">Upcoming Events</h4>
+            </div>
+            <div class="p-6 space-y-6 max-h-96 overflow-y-auto bg-gray-50 dark:bg-zinc-950">
+                <div class="flex gap-4">
+                    <div class="w-12 h-12 bg-school-red text-white rounded-xl flex flex-col items-center justify-center flex-shrink-0">
+                        <span class="text-xs font-bold">MAY</span>
+                        <span class="text-lg font-bold leading-none">15</span>
+                    </div>
+                    <div>
+                        <h5 class="text-sm font-bold">CBSE 2nd Board Exams</h5>
+                        <p class="text-xs text-gray-500">Scheduled to start from 15 May 2026.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <div class="w-12 h-12 bg-school-gold text-white rounded-xl flex flex-col items-center justify-center flex-shrink-0">
+                        <span class="text-xs font-bold">JUN</span>
+                        <span class="text-lg font-bold leading-none">01</span>
+                    </div>
+                    <div>
+                        <h5 class="text-sm font-bold">School Reopening</h5>
+                        <p class="text-xs text-gray-500">Academic session 2026-27 begins.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <div class="w-12 h-12 bg-gray-200 dark:bg-zinc-800 text-gray-500 rounded-xl flex flex-col items-center justify-center flex-shrink-0">
+                        <span class="text-xs font-bold">APR</span>
+                        <span class="text-lg font-bold leading-none">24</span>
+                    </div>
+                    <div>
+                        <h5 class="text-sm font-bold">Annual Day Celebration</h5>
+                        <p class="text-xs text-gray-400">Past Event (Successfully held)</p>
+                    </div>
+                </div>
+            </div>
+            <a href="#" class="block w-full text-center py-4 bg-gray-100 dark:bg-zinc-800 text-school-red font-bold text-sm hover:bg-gray-200 dark:hover:bg-zinc-700 transition-colors">View All Events</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 text-white pt-24 pb-12 border-t border-white/5">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-school-red rounded flex items-center justify-center text-school-gold">
+                            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold">CHRIST THE KING</h2>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Jack Campus, Kannumamoodu Palukal(P.O), K.K. District, Tamilnadu. Shaping future leaders with academic excellence and core values.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-school-red transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-school-red transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-school-red transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-school-red transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-8 text-school-gold">Quick Links</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">About Management</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Academic Calendar</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Admission Procedure</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">School Disclosure</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Career Opportunities</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-8 text-school-gold">Resources</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Student Portal</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Parent Portal</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Digital Library</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Online Fee Payment</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Download Hall Ticket</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-8 text-school-gold">Contact Us</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex gap-4">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-school-red flex-shrink-0"></i>
+                            <span>Jack Campus, Kannumamoodu, Tamilnadu - 629170</span>
+                        </li>
+                        <li class="flex gap-4">
+                            <i data-lucide="phone" class="w-6 h-6 text-school-red flex-shrink-0"></i>
+                            <span>04651-236330, +91 9442370067</span>
+                        </li>
+                        <li class="flex gap-4">
+                            <i data-lucide="mail" class="w-6 h-6 text-school-red flex-shrink-0"></i>
+                            <span class="break-all">christthekingcbse2008@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-gray-500">
+                <p>© 2026 Christ The King School. All rights reserved.</p>
+                <div class="flex gap-8">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+                <p>Powered by Webglits</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

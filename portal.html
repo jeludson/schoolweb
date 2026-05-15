@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ darkMode: false, activeTab: 'student' }" :class="{ 'dark': darkMode }">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Portal | Christ The King School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+        :root { --primary: #A51C30; --secondary: #C5A059; }
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .btn-premium { background: linear-gradient(135deg, var(--primary), #801626); }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: { school: { red: '#A51C30', gold: '#C5A059' } } } }
+        }
+    </script>
+</head>
+<body class="bg-zinc-950 text-white min-h-screen flex flex-col">
+    <!-- Background Decoration -->
+    <div class="fixed inset-0 overflow-hidden -z-10">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-school-red/20 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-school-gold/10 rounded-full blur-[120px]"></div>
+    </div>
+
+    <header class="p-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-school-red rounded-lg flex items-center justify-center text-school-gold">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <h1 class="text-xl font-bold">CHRIST THE KING</h1>
+            </a>
+            <a href="index.html" class="text-sm text-gray-400 hover:text-white transition-colors flex items-center gap-2">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Website
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center p-4">
+        <div class="w-full max-w-lg">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-bold mb-2">School Portal</h2>
+                <p class="text-gray-400">Access your academic records and resources.</p>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="flex p-1 bg-white/5 rounded-2xl mb-8 border border-white/10">
+                <button @click="activeTab = 'student'" :class="activeTab === 'student' ? 'bg-white text-school-black shadow-lg' : 'text-gray-400 hover:text-white'" class="flex-1 py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="user" class="w-4 h-4"></i> Student
+                </button>
+                <button @click="activeTab = 'parent'" :class="activeTab === 'parent' ? 'bg-white text-school-black shadow-lg' : 'text-gray-400 hover:text-white'" class="flex-1 py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="users" class="w-4 h-4"></i> Parent
+                </button>
+                <button @click="activeTab = 'staff'" :class="activeTab === 'staff' ? 'bg-white text-school-black shadow-lg' : 'text-gray-400 hover:text-white'" class="flex-1 py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="briefcase" class="w-4 h-4"></i> Staff
+                </button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="glass p-8 md:p-10 rounded-[2.5rem] shadow-2xl">
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold" x-text="activeTab.charAt(0).toUpperCase() + activeTab.slice(1) + ' Login'"></h3>
+                    <p class="text-sm text-gray-400 mt-1">Please enter your credentials to continue.</p>
+                </div>
+
+                <form class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-gray-300">Username / ID</label>
+                        <div class="relative">
+                            <i data-lucide="user" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500"></i>
+                            <input type="text" class="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/5 border border-white/10 focus:border-school-red focus:ring-1 focus:ring-school-red transition-all outline-none" placeholder="Enter your ID">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <label class="text-sm font-semibold text-gray-300">Password</label>
+                            <a href="#" class="text-xs text-school-gold hover:underline">Forgot Password?</a>
+                        </div>
+                        <div class="relative">
+                            <i data-lucide="lock" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500"></i>
+                            <input type="password" class="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/5 border border-white/10 focus:border-school-red focus:ring-1 focus:ring-school-red transition-all outline-none" placeholder="••••••••">
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" id="remember" class="w-4 h-4 rounded bg-white/5 border-white/10 text-school-red">
+                        <label for="remember" class="text-sm text-gray-400">Remember me for 30 days</label>
+                    </div>
+                    <button type="submit" class="w-full btn-premium py-4 rounded-2xl font-bold text-lg shadow-xl hover:shadow-school-red/20 transition-all">Sign In</button>
+                </form>
+
+                <div class="mt-8 pt-8 border-t border-white/10 text-center">
+                    <p class="text-sm text-gray-400">Don't have access? <a href="contact.html" class="text-school-gold font-bold hover:underline">Contact Admin</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="p-8 text-center text-xs text-gray-500">
+        <p>© 2026 Christ The King School. Secure Portal System.</p>
+    </footer>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

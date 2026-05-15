@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ darkMode: false }" :class="{ 'dark': darkMode }">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facilities | Christ The King School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="global.css">
+    <script src="global.js" defer></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: { school: { red: '#A51C30', gold: '#C5A059' } } } }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-zinc-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <nav x-data="{ mobileMenu: false, scrolled: false }" 
+         @scroll.window="scrolled = (window.pageYOffset > 20)"
+         :class="{ 'glass sticky top-0 z-50 shadow-lg py-3': scrolled, 'bg-white dark:bg-zinc-900 py-5': !scrolled }"
+         class="transition-all duration-300">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-school-red rounded-lg flex items-center justify-center text-school-gold">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <h1 class="text-xl font-bold text-school-red dark:text-white">CHRIST THE KING</h1>
+            </a>
+            <div class="hidden lg:flex items-center gap-8 font-medium text-sm">
+                <a href="index.html" class="hover:text-school-red transition-colors">Home</a>
+                <a href="about.html" class="hover:text-school-red transition-colors">About</a>
+                <a href="academics.html" class="hover:text-school-red transition-colors">Academics</a>
+                <a href="admission.html" class="hover:text-school-red transition-colors">Admissions</a>
+                <a href="facilities.html" class="text-school-red border-b-2 border-school-red">Facilities</a>
+                <a href="gallery.html" class="hover:text-school-red transition-colors">Gallery</a>
+                <a href="contact.html" class="hover:text-school-red transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-school-red py-20 text-center text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/circuit-board.png')]"></div>
+        <h1 class="text-5xl font-bold mb-4 relative z-10">Infrastructure & Facilities</h1>
+        <p class="text-red-100 relative z-10">Modern spaces designed for growth, creativity, and exploration.</p>
+    </header>
+
+    <main class="py-20">
+        <div class="container mx-auto px-4 space-y-32">
+            <!-- Facility Section -->
+            <template x-for="(f, i) in [
+                {title: 'Science Laboratories', icon: 'flask-conical', img: 'https://images.unsplash.com/photo-1577891721396-227d34710383?auto=format&fit=crop&q=80&w=1000', desc: 'Separate, well-equipped labs for Physics, Chemistry, and Biology providing hands-on learning experiences.'},
+                {title: 'Smart Classrooms', icon: 'monitor', img: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=1000', desc: 'All classrooms are equipped with interactive smart boards and digital learning resources to make education engaging.'},
+                {title: 'Digital Library', icon: 'library', img: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=1000', desc: 'A quiet haven with thousands of books, journals, and high-speed internet for research and reading.'},
+                {title: 'Sports Complex', icon: 'trophy', img: 'https://images.unsplash.com/photo-1526676037777-05a232554f7a?auto=format&fit=crop&q=80&w=1000', desc: 'Extensive facilities for indoor and outdoor sports, including basketball, karate, and yoga.'}
+            ]" :key="f.title">
+                <div class="grid lg:grid-cols-2 gap-16 items-center" :class="i % 2 !== 0 ? 'lg:flex-row-reverse' : ''">
+                    <div :class="i % 2 !== 0 ? 'lg:order-2' : ''">
+                        <div class="relative group">
+                            <div class="absolute -inset-4 bg-school-gold/20 rounded-[3rem] blur-2xl group-hover:bg-school-red/20 transition-all duration-500"></div>
+                            <img :src="f.img" :alt="f.title" class="relative rounded-[2.5rem] shadow-2xl w-full h-[400px] object-cover">
+                        </div>
+                    </div>
+                    <div class="space-y-6" :class="i % 2 !== 0 ? 'lg:order-1' : ''">
+                        <div class="w-16 h-16 bg-school-red/10 text-school-red rounded-2xl flex items-center justify-center">
+                            <i :data-lucide="f.icon" class="w-8 h-8"></i>
+                        </div>
+                        <h2 class="text-4xl font-bold" x-text="f.title"></h2>
+                        <p class="text-lg text-gray-500 dark:text-gray-400 leading-relaxed" x-text="f.desc"></p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3 text-sm font-semibold">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-school-gold"></i> Modern Equipment
+                            </li>
+                            <li class="flex items-center gap-3 text-sm font-semibold">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-school-gold"></i> Safety First Environment
+                            </li>
+                            <li class="flex items-center gap-3 text-sm font-semibold">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-school-gold"></i> Expert Supervision
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </main>
+
+    <footer class="bg-zinc-950 text-white py-12 text-center border-t border-white/5">
+        <p class="text-gray-500">© 2026 Christ The King School. All rights reserved.</p>
+    </footer>
+</body>
+</html>

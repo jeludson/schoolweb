@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ darkMode: false }" :class="{ 'dark': darkMode }">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions | Christ The King School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+        :root { --primary: #A51C30; --secondary: #C5A059; --accent: #1A1A1A; }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        .dark .glass { background: rgba(26, 26, 26, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .btn-premium { background: linear-gradient(135deg, var(--primary), #801626); transition: all 0.3s ease; }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { school: { red: '#A51C30', gold: '#C5A059', grey: '#4B5563', black: '#1A1A1A' } }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-zinc-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Navigation (Same as index) -->
+    <nav x-data="{ mobileMenu: false, scrolled: false }" 
+         @scroll.window="scrolled = (window.pageYOffset > 20)"
+         :class="{ 'glass sticky top-0 z-50 shadow-lg py-3': scrolled, 'bg-white dark:bg-zinc-900 py-5': !scrolled }"
+         class="transition-all duration-300">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-school-red rounded-lg flex items-center justify-center text-school-gold">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <h1 class="text-xl font-bold text-school-red dark:text-white">CHRIST THE KING</h1>
+            </a>
+            <div class="hidden lg:flex items-center gap-8 font-medium text-sm">
+                <a href="index.html" class="hover:text-school-red transition-colors">Home</a>
+                <a href="about.html" class="hover:text-school-red transition-colors">About</a>
+                <a href="academics.html" class="hover:text-school-red transition-colors">Academics</a>
+                <a href="admission.html" class="text-school-red border-b-2 border-school-red">Admissions</a>
+                <a href="facilities.html" class="hover:text-school-red transition-colors">Facilities</a>
+                <a href="gallery.html" class="hover:text-school-red transition-colors">Gallery</a>
+                <a href="careers.html" class="hover:text-school-red transition-colors">Careers</a>
+                <a href="disclosure.html" class="hover:text-school-red transition-colors">Disclosure</a>
+                <a href="contact.html" class="hover:text-school-red transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-school-gold py-20 relative overflow-hidden text-white">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/pinstriped-suit.png')]"></div>
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h1 class="text-5xl font-bold mb-4">Join Our Community</h1>
+            <p class="text-amber-50 max-w-2xl mx-auto">Admission open for Academic Year 2026-27. Follow the steps below to secure your child's future.</p>
+        </div>
+    </header>
+
+    <main class="py-20">
+        <div class="container mx-auto px-4">
+            <!-- Steps -->
+            <div class="grid md:grid-cols-4 gap-8 mb-24">
+                <template x-for="(step, index) in [
+                    {title: 'Inquiry', icon: 'info', desc: 'Visit the school or fill the online inquiry form.'},
+                    {title: 'Registration', icon: 'clipboard-list', desc: 'Register online or at the school office.'},
+                    {title: 'Interaction', icon: 'users-2', desc: 'Student assessment and parent interaction.'},
+                    {title: 'Admission', icon: 'check-circle', desc: 'Fee payment and document submission.'}
+                ]" :key="step.title">
+                    <div class="relative text-center group">
+                        <div class="w-20 h-20 bg-white dark:bg-zinc-900 rounded-2xl shadow-lg flex items-center justify-center text-school-red mx-auto mb-6 group-hover:scale-110 transition-transform relative z-10">
+                            <i :data-lucide="step.icon" class="w-10 h-10"></i>
+                            <div class="absolute -top-3 -right-3 w-8 h-8 bg-school-gold text-white rounded-full flex items-center justify-center font-bold text-sm shadow-md" x-text="index + 1"></div>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2" x-text="step.title"></h4>
+                        <p class="text-sm text-gray-500" x-text="step.desc"></p>
+                        <!-- Connector Line -->
+                        <div x-show="index < 3" class="hidden md:block absolute top-10 left-full w-full h-[2px] bg-gray-200 dark:bg-zinc-800 -z-0"></div>
+                    </div>
+                </template>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-12">
+                <!-- Application Form -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white dark:bg-zinc-900 p-8 md:p-12 rounded-[2.5rem] shadow-xl border border-gray-100 dark:border-zinc-800">
+                        <h2 class="text-3xl font-bold mb-8">Online Inquiry Form</h2>
+                        <form class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">Student Full Name</label>
+                                    <input type="text" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 focus:ring-2 focus:ring-school-red transition-all" placeholder="John Doe">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">Grade Applying For</label>
+                                    <select class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 focus:ring-2 focus:ring-school-red transition-all">
+                                        <option>Select Grade</option>
+                                        <option>Kindergarten</option>
+                                        <option>Grade 1 - 5</option>
+                                        <option>Grade 6 - 8</option>
+                                        <option>Grade 9 - 12</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">Parent's Name</label>
+                                    <input type="text" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 focus:ring-2 focus:ring-school-red transition-all" placeholder="Michael Doe">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">Phone Number</label>
+                                    <input type="tel" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 focus:ring-2 focus:ring-school-red transition-all" placeholder="+91 00000 00000">
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">Email Address</label>
+                                <input type="email" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 focus:ring-2 focus:ring-school-red transition-all" placeholder="parent@example.com">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">Message / Additional Info</label>
+                                <textarea class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-950 focus:ring-2 focus:ring-school-red transition-all h-32" placeholder="Tell us about your child..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full btn-premium text-white py-4 rounded-xl font-bold text-lg shadow-lg">Submit Application</button>
+                        </form>
+                    </div>
+                </div>
+                <!-- Sidebar Info -->
+                <div class="space-y-8">
+                    <div class="bg-school-black p-8 rounded-[2rem] text-white">
+                        <h4 class="text-xl font-bold mb-6 text-school-gold">Quick Info</h4>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-4">
+                                <i data-lucide="file-text" class="w-6 h-6 text-school-red flex-shrink-0"></i>
+                                <div><p class="font-bold">Download Prospectus</p><p class="text-xs text-gray-400">PDF, 4.5 MB</p></div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <i data-lucide="calendar" class="w-6 h-6 text-school-red flex-shrink-0"></i>
+                                <div><p class="font-bold">Deadline</p><p class="text-xs text-gray-400">June 15, 2026</p></div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <i data-lucide="help-circle" class="w-6 h-6 text-school-red flex-shrink-0"></i>
+                                <div><p class="font-bold">Help Desk</p><p class="text-xs text-gray-400">04651-236330</p></div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-school-red/5 dark:bg-zinc-900 p-8 rounded-[2rem] border border-school-red/10">
+                        <h4 class="text-xl font-bold mb-4">Required Documents</h4>
+                        <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Birth Certificate</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Previous School TC</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Marksheets</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Passport Size Photos</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Aadhaar Card</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-zinc-950 text-white py-12 text-center border-t border-white/5">
+        <p class="text-gray-500">© 2026 Christ The King School. All rights reserved.</p>
+    </footer>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>
